@@ -56,25 +56,29 @@ func TestPlanHandoffRequestChangesKeyboard(t *testing.T) {
 func TestPlanHandoffRequestChangesNewline(t *testing.T) {
 	t.Parallel()
 
-	tests := map[string]tea.KeyPressMsg{
-		"shift enter": {Code: tea.KeyEnter, Mod: tea.ModShift},
-		"ctrl j":      {Code: 'j', Mod: tea.ModCtrl},
-	}
-	for name, msg := range tests {
-		t.Run(name, func(t *testing.T) {
-			t.Parallel()
+	p := newTestPlanHandoff()
+	p.SetFocused(true)
+	p.HandleKey(tea.KeyPressMsg{Code: 'n', Text: "n"})
+	p.editor.SetValue("First line")
 
-			p := newTestPlanHandoff()
-			p.SetFocused(true)
-			p.HandleKey(tea.KeyPressMsg{Code: 'n', Text: "n"})
-			p.editor.SetValue("First line")
+	done, _ := p.HandleKey(tea.KeyPressMsg{Code: tea.KeyEnter, Mod: tea.ModShift})
 
-			done, _ := p.HandleKey(msg)
+	require.False(t, done)
+	require.Equal(t, "First line\n", p.editor.Value())
+}
 
-			require.False(t, done)
-			require.Equal(t, "First line\n", p.editor.Value())
-		})
-	}
+func TestPlanHandoffRequestChangesCtrlJDoesNotInsertNewline(t *testing.T) {
+	t.Parallel()
+
+	p := newTestPlanHandoff()
+	p.SetFocused(true)
+	p.HandleKey(tea.KeyPressMsg{Code: 'n', Text: "n"})
+	p.editor.SetValue("First line")
+
+	done, _ := p.HandleKey(tea.KeyPressMsg{Code: 'j', Mod: tea.ModCtrl})
+
+	require.False(t, done)
+	require.Equal(t, "First line", p.editor.Value())
 }
 
 func TestPlanHandoffRequestChangesMouseSelection(t *testing.T) {
