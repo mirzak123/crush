@@ -368,6 +368,13 @@ func TestDefaultKeyMapHasShiftTab(t *testing.T) {
 	require.Equal(t, []string{"shift+tab"}, km.ShiftTab.Keys())
 }
 
+func TestDefaultKeyMapUsesCtrlEnterForNewline(t *testing.T) {
+	t.Parallel()
+
+	km := DefaultKeyMap()
+	require.Equal(t, []string{"ctrl+enter"}, km.Editor.Newline.Keys())
+}
+
 func TestToggleInputMode(t *testing.T) {
 	t.Parallel()
 	ui, ws := newPlanUI(t, "sess-1")
