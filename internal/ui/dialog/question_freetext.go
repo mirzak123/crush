@@ -54,7 +54,7 @@ func NewFreeText(sty *styles.Styles, req question.Question) *FreeText {
 		Request:    req,
 		editor:     ta,
 		keyEnter:   key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "submit")),
-		keyNewline: key.NewBinding(key.WithKeys("ctrl+enter"), key.WithHelp("ctrl+enter", "newline")),
+		keyNewline: key.NewBinding(key.WithKeys("shift+enter"), key.WithHelp("shift+enter", "newline")),
 		keyClose:   CloseKey,
 	}
 }

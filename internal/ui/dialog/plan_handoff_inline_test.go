@@ -61,13 +61,13 @@ func TestPlanHandoffRequestChangesNewline(t *testing.T) {
 	p.HandleKey(tea.KeyPressMsg{Code: 'n', Text: "n"})
 	p.editor.SetValue("First line")
 
-	done, _ := p.HandleKey(tea.KeyPressMsg{Code: tea.KeyEnter, Mod: tea.ModCtrl})
+	done, _ := p.HandleKey(tea.KeyPressMsg{Code: tea.KeyEnter, Mod: tea.ModShift})
 
 	require.False(t, done)
 	require.Equal(t, "First line\n", p.editor.Value())
 }
 
-func TestPlanHandoffRequestChangesShiftEnterDoesNotInsertNewline(t *testing.T) {
+func TestPlanHandoffRequestChangesCtrlEnterDoesNotInsertNewline(t *testing.T) {
 	t.Parallel()
 
 	p := newTestPlanHandoff()
@@ -75,7 +75,7 @@ func TestPlanHandoffRequestChangesShiftEnterDoesNotInsertNewline(t *testing.T) {
 	p.HandleKey(tea.KeyPressMsg{Code: 'n', Text: "n"})
 	p.editor.SetValue("First line")
 
-	done, _ := p.HandleKey(tea.KeyPressMsg{Code: tea.KeyEnter, Mod: tea.ModShift})
+	done, _ := p.HandleKey(tea.KeyPressMsg{Code: tea.KeyEnter, Mod: tea.ModCtrl})
 
 	require.False(t, done)
 	require.Equal(t, "First line", p.editor.Value())

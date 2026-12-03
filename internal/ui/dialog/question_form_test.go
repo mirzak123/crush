@@ -149,8 +149,8 @@ func TestNewlineHintMatchesAcrossEditors(t *testing.T) {
 	ft := NewFreeText(&s, question.Question{ID: "q", Type: question.TypeFreeText, Text: "Why?"})
 	p := newTestPlanHandoff()
 	p.HandleKey(tea.KeyPressMsg{Code: 'n', Text: "n"})
-	require.Equal(t, "newline", helpFor(ft.ShortHelp(), "ctrl+enter"))
-	require.Equal(t, "newline", helpFor(p.ShortHelp(), "ctrl+enter"))
+	require.Equal(t, "newline", helpFor(ft.ShortHelp(), "shift+enter"))
+	require.Equal(t, "newline", helpFor(p.ShortHelp(), "shift+enter"))
 }
 
 // TestQuestionLabelsTruncateByWidth verifies auto tab labels are cut by
